@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our home in 3D</title>
+<meta name="claude:search" content="An interactive, realistic 3D website of an Indian family home: the house as it is today and a renovation plan with a first-floor wing on pillars, attached bathrooms, a new kitchen, crop store and rebuilt cow shed. A drone-style flight glides through every room with chapters you can jump to; each floor opens as a cut-away dollhouse, by day or at night. Looks like an architectural visualisation with glossy oxide floors, upholstered furniture, warm cove lighting and brick boundary walls.">
+<meta name="description" content="Our home in 3D: today's house and the renovation plan, with a walkthrough of every room in day and night light.">
+<meta name="theme-color" content="#b2432a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3ebdf,#191512);--card:light-dark(#fffaf3,#241e1a);--ink:light-dark(#2b211b,#f1e7da);--mute:light-dark(#6f6055,#b8a797);--line:light-dark(#e2d3bf,#3b322b);--brick:light-dark(#b2432a,#ec8461);--chip:light-dark(#efe4d4,#30281f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* if the 3D files fail or take too long, say so instead of showing "Building…" for ever */
+(function(){var say=function(t,retry){var m=document.getElementById('msg');if(!m||window.__booted)return;m.textContent=t;if(retry){var b=document.createElement('button');b.textContent='Try again';b.className='retry';b.onclick=function(){location.reload()};m.appendChild(document.createElement('br'));m.appendChild(b);}};
+window.__bootTimer=setTimeout(function(){say('Still loading. A slow connection can take a minute.',true)},25000);
+addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')say('A file of the 3D view did not load. Check the connection and try again.',true);else if(e.message)say('The 3D view could not start: '+e.message,true);},true);
+addEventListener('unhandledrejection',function(e){say('The 3D view could not start: '+((e.reason&&e.reason.message)||e.reason),true);});})();
+</script>
+</head>
+<body>
+<style>
+header{padding:14px clamp(14px,3vw,28px) 10px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,4vw,42px)}
+header p{margin:0;color:var(--mute);max-width:64ch;font-size:15px}
+</style>
+<header>
+  <h1>Our home in 3D</h1>
+  <p>The house as it is today and the renovation plan. Fly through every room like a drone, open each floor like a dollhouse, and see it by day or at night.</p>
+</header>
+
+<style>
+.tools[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px clamp(10px,2vw,20px);background:var(--card);border-block:1px solid var(--line);position:sticky;top:0;z-index:5}
+.seg{display:flex;flex-wrap:wrap;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;padding:7px 12px;min-height:40px;border-radius:9px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--brick);color:#fff}
+.primary{border:0;background:#2b211b;color:#fff8ef;padding:8px 16px;min-height:44px;border-radius:12px;font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+:root[data-theme=dark] .primary{background:#f1e7da;color:#2b211b}
+.opts{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:15px}
+.opts label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:#b2432a}
+.walk #w-name{flex:1 1 200px;line-height:1.15}
+.walk #w-name small{display:block;color:var(--mute);font-size:13px}
+.icon{border:0;background:var(--chip);min-width:44px;min-height:44px;border-radius:12px;font-weight:700;font-size:16px;padding:0 12px}
+.icon[aria-pressed=true]{background:var(--brick);color:#fff}
+@media(max-width:600px){.seg button{padding:7px 9px;font-size:14px}.opts{font-size:14px}.tools{gap:6px}}
+</style>
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.stage{position:relative;height:calc(100vh - 150px);min-height:480px;background:#dfe8ec;overflow:hidden}
+body.walking .stage{height:calc(100vh - 70px)}
+#view{position:absolute;inset:0}
+#view canvas{display:block;touch-action:none}
+.labels{position:absolute;inset:0;pointer-events:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:18px;color:#4b3f36;font-weight:600;text-align:center;padding:20px}
+#msg .retry{margin-top:12px;font:600 16px/1 inherit;padding:12px 20px;border-radius:10px;border:0;background:#2b211b;color:#fff;cursor:pointer}
+.hint{position:absolute;right:10px;bottom:10px;margin:0;font-size:13px;color:#3e352e;background:rgb(255 255 255/.75);padding:3px 9px;border-radius:8px}
+body.walking .hint{display:none}
+#whint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgb(43 33 27/.82);color:#fff;padding:8px 14px;border-radius:10px;font-size:15px;pointer-events:none;white-space:nowrap}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
+#fade.on{opacity:1}
+#mini{position:absolute;left:10px;bottom:10px;width:min(210px,42vw);height:min(230px,46vw);border-radius:12px;box-shadow:0 4px 16px rgb(0 0 0/.25);cursor:pointer}
+#card{position:absolute;left:10px;bottom:10px;width:min(360px,calc(100% - 20px));max-height:62%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;box-shadow:0 6px 24px rgb(0 0 0/.18)}
+#card h3{font-size:21px;padding-right:40px}#card h3 span{font-weight:500;font-size:15px;color:var(--mute)}
+#card .sz{margin:4px 0 6px;font-weight:600;color:var(--brick)}
+#card .src{display:inline-block;font-size:13px;background:var(--chip);border-radius:6px;padding:1px 8px;color:var(--mute)}
+#card .fin{margin:8px 0 0;font-size:14px}
+#card ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+#card .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:10px;background:var(--chip);font-size:20px;line-height:1}
+#card .go{margin-top:10px;width:100%;border:0;border-radius:10px;background:var(--brick);color:#fff;font-weight:700;min-height:44px}
+.lbl{font:600 12px/1.15 Hind,system-ui,sans-serif;background:rgb(255 250 243/.93);color:#2b211b;border:1px solid rgb(0 0 0/.12);border-radius:7px;padding:3px 7px 2px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 1px 4px rgb(0 0 0/.15)}
+.lbl small{display:block;font-weight:500;font-size:11px;color:#6d5d51}
+.lbl.on{background:#b2432a;color:#fff}.lbl.on small{color:#ffe3d8}
+.pin{pointer-events:auto;width:22px;height:22px;opacity:.92;border-radius:50%;border:2px solid #fff;background:#ff6a3d;color:#fff;font:700 12px/1 Hind,system-ui,sans-serif;display:grid;place-items:center;padding:0;box-shadow:0 2px 6px rgb(0 0 0/.3);transform:translateY(-14px)}
+@media(max-width:900px){body.walking header{display:none}.wrap{grid-template-columns:1fr}.stage{height:64vh;min-height:400px}body.walking .stage{height:calc(100svh - 120px)}.hint{display:none}.lbl{font-size:11px;padding:2px 5px}.lbl small{font-size:10px}}
+</style>
+<style>
+aside{padding:18px 20px 28px;border-left:1px solid var(--line);background:var(--card);overflow:auto;max-height:calc(100vh - 150px)}
+aside h2{font-size:22px;margin:4px 0 8px}
+aside section+section{margin-top:24px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs div{background:var(--chip);border-radius:10px;padding:8px 10px}
+.figs b{display:block;font-size:21px;line-height:1.1}
+.figs span{font-size:13px;color:var(--mute)}
+.rooms h3{font-size:15px;color:var(--mute);font-weight:600;margin:14px 0 4px}
+.rooms button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:9px 2px;min-height:44px;font-size:15px}
+.rooms button span:last-child{color:var(--mute);white-space:nowrap}
+.rooms button:hover{color:var(--brick)}
+.rooms button em{font-style:normal;font-size:12px;color:var(--mute);margin-left:6px}
+#stops{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px}
+#stops button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:6px 2px;min-height:40px;font-size:15px;border-bottom:1px solid var(--line)}
+#stops i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:#ff6a3d;color:#fff}
+aside ol,aside ul{padding-left:20px;margin:6px 0}
+aside li{margin:4px 0}
+.note{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips span{display:flex;align-items:center;gap:6px;font-size:14px}
+.chips i{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid rgb(0 0 0/.15)}
+.steps{display:grid;gap:6px;margin-top:8px}
+.steps div{display:flex;gap:10px;align-items:center;font-weight:600}
+.steps i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:var(--chip)}
+.steps .done i{background:#4f6a4c;color:#fff}.steps .now i{background:var(--brick);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mute)}
+details summary{cursor:pointer;font-weight:700;font-size:17px;min-height:40px;display:flex;align-items:center}
+.warn{background:light-dark(#fbe9df,#3a241b);border-radius:10px;padding:10px 12px;font-size:14px}
+@media(max-width:900px){aside{border-left:0;border-top:1px solid var(--line);max-height:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<style>
+.boot,#msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:18px;color:#4b3f36;font-weight:600;text-align:center;padding:20px}
+#root>.boot{position:relative;height:60vh}
+#fade{opacity:0;transition:none}
+#whint{animation:hintout 6s forwards}@keyframes hintout{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+.scrub{position:absolute;left:clamp(10px,2vw,16px);right:clamp(10px,2vw,16px);bottom:12px;display:flex;align-items:center;gap:10px;background:rgb(255 250 243/.9);border-radius:12px;padding:8px 12px;box-shadow:0 4px 16px rgb(0 0 0/.18)}
+body.walking #mini{bottom:72px}
+.track{position:relative;flex:1;height:26px;cursor:pointer;touch-action:none}
+.track::before{content:'';position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:#d9cbb8}
+.track .fill{position:absolute;left:0;top:11px;height:4px;border-radius:2px;background:#b2432a}
+.track i{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fffaf3;border:2px solid #b2432a}
+.track i.on{background:#b2432a}
+.time{font:600 13px/1 Hind,system-ui,sans-serif;color:#2b211b;white-space:nowrap}
+.icon.play{background:#b2432a;color:#fff;min-width:52px}
+.walk .seg button{min-height:38px}
+@media(max-width:900px){body.walking .stage{height:calc(100svh - 158px);min-height:360px}body.walking #mini{width:118px;height:128px;bottom:64px}.scrub{bottom:8px;padding:6px 10px}}
+@media(max-width:600px){.walk #w-name{order:-1;flex-basis:100%}.walk .seg button{padding:6px 8px}.time{display:none}.walk{gap:6px}.walk .icon{min-width:42px}}
+</style>
+<template id="aside-static">
+  <section class="only-new">
+    <h2>The renovation plan</h2>
+    <div class="figs">
+      <div><b>1,410 → 2,320 sq ft</b><span>First floor, with the new wing and back extension</span></div>
+      <div><b>7 bedrooms</b><span>every one with its own bathroom</span></div>
+      <div><b>New kitchen</b><span>10′ × 17′, opening onto the dining area</span></div>
+      <div><b>Crop store</b><span>13′ × 10′, own door from the courtyard</span></div>
+    </div>
+  </section>
+  <section class="only-new">
+    <h2>What changes, from your notes</h2>
+    <ol>
+      <li><b>Courtyard side, first floor:</b> a 15 ft wing on pillars holds the new kitchen and Bedrooms 6 and 7. On the ground there are only pillars, so the courtyard stays open and shaded underneath.</li>
+      <li><b>Back:</b> an 8 ft extension, on both floors, gives every back bedroom its own bathroom. Upstairs, Bedrooms 4 and 5 get bathrooms, wardrobes, a dressing room and a small back balcony.</li>
+      <li><b>Ground-floor bedrooms:</b> Bedroom 1 now has an attached bathroom and a dressing room with the wardrobes. Bedroom 2 has an attached bathroom through a door behind the bed. Both bathrooms sit directly under the upstairs ones, so the pipes and drains run straight down. Between them is an open back wash area for vessels and clothes.</li>
+      <li><b>Washrooms removed:</b> the ground-floor one becomes part of the crop store; the first-floor one becomes a jhoola and diwan corner of the sitting area.</li>
+      <li><b>Halls:</b> the front room is the guest sitting room, entered from the verandah. The ground-floor hall is the sitting area for close relatives. Upstairs, one big hall holds the sitting area and the dining area facing the kitchen.</li>
+      <li><b>Water tanks</b> sit on top of the stair cabin, the highest point, for better pressure. Solar panels cover the wing roof.</li>
+      <li><b>Interiors:</b> built-in wardrobes in every bedroom, oxide floors, new furniture and lighting throughout.</li>
+    </ol>
+  </section>
+  <section class="only-new">
+    <h2>Crop storage and the cow shed</h2>
+    <ul>
+      <li><b>Crop & grain store</b> (old store + washroom): wide door straight from the courtyard for loading; sacks on raised pallets, kept off the floor and walls; two metal grain bins; high vents on both sides; damp-proof floor; weighing scale. No door into the family hall, so dust and pests stay out.</li>
+      <li><b>Covered courtyard</b> under the new wing: shade for drying grain, the takhts, parking and the cows in summer.</li>
+      <li><b>Cow shed</b> rebuilt: higher insulated roof, raised floor with a drain channel, concrete manger, water trough, pipe railing, and a fodder & feed store with its own door.</li>
+    </ul>
+  </section>
+  <section class="only-new">
+    <h2>Lighting plan</h2>
+    <p>Three layers in every room, so each can feel bright for work or soft for the evening:</p>
+    <ul>
+      <li><b>Ambient:</b> warm LED cove (2700–3000 K) hidden in a false-ceiling border, plus downlights.</li>
+      <li><b>Task:</b> neutral 4000 K under-cabinet lights in the kitchen, lit mirrors in bathrooms, desk and bedside lamps.</li>
+      <li><b>Accent:</b> chandeliers in the guest room and sitting area, pendants over the dining table and breakfast counter, the lit mandir, display-cabinet strips.</li>
+      <li><b>Outside:</b> wall lanterns on the verandah and balcony, lamps on the gate pillars, bollards and ceiling lights in the covered courtyard, string lights on the terrace.</li>
+      <li><b>Controls:</b> dimmers in sitting rooms and the pooja room, 2-way switches at the bedroom door and bed, motion-sensor night lights on stairs and passages. Choose LEDs with good colour rendering (CRI 90+).</li>
+    </ul>
+    <p class="note">Switch to <b>Night</b> in the toolbar to see the lighting, from outside or on the walkthrough.</p>
+  </section>
+  <section class="only-new">
+    <h2>Fresh air and light</h2>
+    <ul>
+      <li>Cross-breeze upstairs: the kitchen's windows face the sitting area's windows across the open hall.</li>
+      <li>The stair cabin gets high windows, so warm air rises out through the stairwell.</li>
+      <li>Skylights over the dining table and Bedroom 3's bathroom; exhaust fans in the kitchen and every bathroom.</li>
+      <li>Larger windows in the ground-floor bedrooms and hall; wooden jaali on the verandah and back balcony.</li>
+    </ul>
+  </section>
+  <section class="only-new">
+    <h2>Oxide floors</h2>
+    <div class="chips"><span><i style="background:#8e3b2c"></i>Red: halls, dining, passages</span><span><i style="background:#4f6a4c"></i>Green: bedrooms 1, 5, 7</span><span><i style="background:#b98a3a"></i>Yellow: bedrooms 2, 3</span><span><i style="background:#c99a32"></i>Golden yellow: pooja</span><span><i style="background:#3f3f3e"></i>Charcoal: kitchen, borders</span><span><i style="background:#9b5a3c"></i>Terracotta: verandah, balconies</span></div>
+  </section>
+  <section class="only-new">
+    <details>
+      <summary>Room-by-room finish and lighting schedule</summary>
+      <div id="sched"></div>
+    </details>
+  </section>
+  <section class="only-new">
+    <h2>To decide before drawings go to a builder</h2>
+    <div class="warn">Building a wing over pillars and an extension at the back adds load to the existing walls, footings and slab. A structural engineer should check the foundations and design the new columns and beams before work starts.</div>
+    <ul>
+      <li>A common toilet for guests? Both ground-floor bathrooms are inside bedrooms. A small toilet could fit in the back wash area.</li>
+      <li>Is a 15 ft wing right, or wider or narrower? It leaves about 12 ft of the courtyard open to the sky.</li>
+      <li>Which side faces north? That fixes the sun and the pooja and kitchen positions.</li>
+      <li>Budget range, so finishes and lighting can be pitched to it.</li>
+    </ul>
+  </section>
+
+  <section class="only-now" hidden>
+    <h2>The house today</h2>
+    <div class="figs">
+      <div><b>32′ × 44′</b><span>House footprint (9.8 × 13.4 m)</span></div>
+      <div><b>5 bedrooms</b><span>2 downstairs, 3 upstairs, plus front room and pooja room</span></div>
+      <div><b>≈ 1,410 sq ft</b><span>Built-up per floor + 130 sq ft balcony</span></div>
+      <div><b>≈ 48′ × 72′</b><span>Plot with courtyard and cow shed</span></div>
+    </div>
+    <p class="note">Rebuilt from your hand-drawn plans, 18 photos and a short video. Room sizes are estimates; <em>Not in photos</em> marks rooms I furnished like the similar ones.</p>
+  </section>
+
+  <section class="rooms">
+    <h2>Rooms</h2>
+    <div id="rooms"></div>
+  </section>
+  <section>
+    <h2>Drone flight: rooms in order</h2>
+    <p class="note">Tap a room to fly straight there.</p>
+    <ol id="stops"></ol>
+  </section>
+  <section>
+    <h2>Send these to make it exact</h2>
+    <ol>
+      <li>Plot size (road side × depth) and which side faces north.</li>
+      <li>Outer length × width of the house, and floor-to-ceiling height.</li>
+      <li>Inside length × width of each room.</li>
+      <li>Wall thickness (9″ or 4½″) and where the columns are.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Plan</h2>
+    <div class="steps">
+      <div class="done"><i>1</i>3D model of the house today</div>
+      <div class="now"><i>2</i>Renovation plan</div>
+      <div><i>3</i>Expansion plan</div>
+    </div>
+  </section>
+</template>
+<div id="root"><div class="boot"><p id="msg">Building the 3D house…</p></div></div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
