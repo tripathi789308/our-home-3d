@@ -395,9 +395,9 @@ export function jhoola(h,w=1.3){const g=Gp(),tk=WM('#7a4f2e',.42);B(g,w,.06,.58,
  for(const s of[-1,1])for(const z of[-.24,.24])chain(g,new THREE.Vector3(s*(w/2-.025),.74,z),new THREE.Vector3(s*(w/2-.025)*.92,h,z*.4));return g;}
 function dChair(tk){const c=Gp();S(c,.46,.07,.44,0,.45,.01,FM('#c0533a'),.18,.5);B(c,.46,.04,.44,0,.42,0,tk,.01);for(const sx of[-1,1]){taper(c,.04,.03,.42,sx*.2,0,.19,tk);const b=B(c,.035,.92,.035,sx*.2,0,-.2,tk,.008);b.rotation.x=-.08;}
  const top=B(c,.44,.07,.03,0,.84,-.27,tk,.012);top.rotation.x=-.08;for(let i=0;i<3;i++){const sl=B(c,.03,.3,.02,-.1+i*.1,.53,-.245,tk,.006);sl.rotation.x=-.08;}return c;}
-export function diningSet(len=1.8,w=.95){const g=Gp(),tk=WM('#6b4528',.38);B(g,len,.045,w,0,.715,0,tk,.012);B(g,len-.16,.08,w-.16,0,.635,0,tk,.008);for(const sx of[-1,1])for(const sz of[-1,1])taper(g,.065,.045,.635,sx*(len/2-.09),0,sz*(w/2-.09),tk);
+export function diningSet(len=1.8,w=.95,n=3){const g=Gp(),tk=WM('#6b4528',.38);B(g,len,.045,w,0,.715,0,tk,.012);B(g,len-.16,.08,w-.16,0,.635,0,tk,.008);for(const sx of[-1,1])for(const sz of[-1,1])taper(g,.065,.045,.635,sx*(len/2-.09),0,sz*(w/2-.09),tk);
  B(g,.35,.004,w+.02,0,.76,0,FM('#8e3b2c'),.001);lathe(g,[[0,0],[.06,0],[.09,.05],[.06,.12],[.05,.2],[0,.2]],BRASS,0,.764,0);
- const n=3;for(let i=0;i<n;i++)for(const s of[-1,1]){const x=-len/2+len/(n*2)*(2*i+1);const c=dChair(tk);c.position.set(x+(rnd()-.5)*.05,0,s*(w/2+.2+rnd()*.05));c.rotation.y=(s>0?Math.PI:0)+(rnd()-.5)*.12;g.add(c);Cy(g,.13,.11,.015,x,.76,s*(w/2-.22),CER(),28);}return g;}
+ for(let i=0;i<n;i++)for(const s of[-1,1]){const x=-len/2+len/(n*2)*(2*i+1);const c=dChair(tk);c.position.set(x+(rnd()-.5)*.05,0,s*(w/2+.2+rnd()*.05));c.rotation.y=(s>0?Math.PI:0)+(rnd()-.5)*.12;g.add(c);Cy(g,.13,.11,.015,x,.76,s*(w/2-.22),CER(),28);}return g;}
 export function baseRun(len,shut='#4f6f5e',top='#3c3c3a'){const g=Gp(),SH=M(shut,{roughness:.35});B(g,len,.1,.5,0,0,-.05,'#1f1d1b',.004);B(g,len,.74,.56,0,.1,-.01,M('#ebe6dc',{roughness:.5}),.004);
  const n=Math.max(1,Math.round(len/.6)),mw=len/n;for(let i=0;i<n;i++){const x=-len/2+mw*(i+.5),hw=Math.min(.3,mw*.5);B(g,mw-.004,.17,.018,x,.665,.278,SH,.004);B(g,mw-.004,.55,.018,x,.105,.278,SH,.004);B(g,hw,.012,.02,x,.735,.295,STEEL,.005);B(g,hw,.012,.02,x,.6,.295,STEEL,.005);}
  B(g,len+.02,.03,.62,0,.84,.01,quartz(top),.006);return g;}

@@ -1,7 +1,7 @@
 // Renovation plan, drawn from the family's own notes.
 import * as K from './kit.js';
 const {THREE,HX,HD,L,SLAB,EXT,G,useRooms,buildWall,floors,slabHole,SLABM,HOLE,stairs,awning,rail,porchGrill,plinth,mumtyRoof,hbox,wbox,hp,M,TM,T,rep,rnd,Gp,B,Cy,put,onWall,line,anchor,items,BG,brickMat,grillMat,
- bedR,wardrobe,desk,sofaM,armM,diwanT,coffee,tvUnit,jhoola,diningSet,baseRun,wallCab,tallUnit,hob,chimney,fridgeD,breakfast,brassRail,matka,vanity,wcWall,shower,towel,kothi,pallet,sackStack,rug,plant,display,shoeRack,console1,dressingT,cushionSet,solarPanel,ladder,washerF,
+ bedR,wardrobe,desk,rack,sofaM,armM,diwanT,coffee,tvUnit,jhoola,diningSet,baseRun,wallCab,tallUnit,hob,chimney,fridgeD,breakfast,brassRail,matka,vanity,wcWall,shower,towel,kothi,pallet,sackStack,rug,plant,display,shoeRack,console1,dressingT,cushionSet,solarPanel,ladder,washerF,
  mandir,lampStand,floorMat,pic,frame,memorial,drum,stool,splitAC,geyser,cove,downlight,pendant,chandelier,sconce,lantern,bollard,stringLights,lamp,WARM,NEUTRAL,TEAK,BRASS,STEEL,WHITE,CLEAR,GLASS}=K;
 
 const AW='#f4efe6',TERRA='#c46e4f',SAGE='#a8b79a',INDIGO='#56688f',OCHRE='#d8ae62',TEAL='#6f9a96',ROSEA='#d9a199',SAFFRON='#f0c36a';
@@ -24,16 +24,17 @@ export const ROOMS_NEW=()=>[
  {f:0,id:'dress1',name:'Dressing',sub:'bedroom 1',r:[[4.25,13.4,6.8,15.8]],w:{def:AW},ox:1,fl:GREEN,fin:fin('green oxide','warm white','painted slab'),lt:'Wardrobe strips + mirror light'},
  {f:0,id:'bath1',name:'Bathroom 1',sub:'attached to bedroom 1',r:[[6.8,13.4,9.8,15.8]],w:{def:'TILE'},fl:BATH,fin:fin('anti-skid tiles','tiles to 2.1 m','moisture-proof board'),lt:'Mirror light + downlight; exhaust fan'},
  {f:0,id:'under',name:'Covered courtyard',sub:'under the new wing, pillars only',r:[[-4.6,0,-0.05,13.4]],w:{def:EXT},nofloor:1,seen:1,lp:[-2.3,7.0]},
- {f:1,id:'bed6',name:'Bedroom 6 (new)',r:[[-4.6,0,0,2.0],[-2.6,2.0,0,4.0]],w:{def:AW,e:INDIGO},ox:1,fl:RED,fin:fin('red oxide','warm white, indigo wall behind the bed','cove'),lt:'Cove + bedside lamps + desk lamp'},
- {f:1,id:'bath6',name:'Bathroom 6',r:[[-4.6,2.0,-2.6,4.0]],w:{def:'TILE'},fl:BATH,fin:fin('anti-skid tiles','tiles to 2.1 m','moisture-proof board'),lt:'Mirror light + downlight; exhaust fan'},
- {f:1,id:'kit',name:'Kitchen (new)',r:[[-4.6,4.0,-1.2,9.4]],w:{def:AW,w:'KTILE'},ox:1,fl:CHAR,fin:fin('charcoal oxide','blue-white tiles on the cooking wall','painted slab'),lt:'Bright neutral downlights (4000 K) + under-cabinet strips + pendants over the breakfast counter'},
- {f:1,id:'dining',name:'Dining area',sub:'part of the big first-floor hall',r:[[-1.2,4.0,4.25,7.25],[-1.2,7.25,0,9.4]],w:{def:AW},ox:1,fl:RED,bd:CHAR,seen:1,lp:[2.0,5.6],fin:fin('red oxide, charcoal border','warm white','cove + skylight'),lt:'Three pendants over the table + cove; skylight by day'},
+ {f:1,id:'bed6',name:'Bedroom 6 (new)',r:[[-4.6,2.0,0,4.9],[-2.7,0,-1.8,2.0]],w:{def:AW,e:INDIGO},ox:1,fl:RED,fin:fin('red oxide','warm white, indigo wall behind the bed','cove'),lt:'Cove + bedside lamps + desk lamp'},
+ {f:1,id:'bath6',name:'Bathroom 6',sub:'attached to bedroom 6',r:[[-4.6,0,-2.7,2.0]],w:{def:'TILE'},fl:BATH,fin:fin('anti-skid tiles','tiles to 2.1 m','moisture-proof board'),lt:'Mirror light + downlight; exhaust fan'},
+ {f:1,id:'kit',name:'Kitchen (new)',r:[[-4.6,4.9,-1.2,9.4]],w:{def:AW,w:'KTILE'},ox:1,fl:CHAR,fin:fin('charcoal oxide','blue-white tiles on the cooking wall','painted slab'),lt:'Bright neutral downlights (4000 K) + under-cabinet strips + pendants over the breakfast counter'},
+ {f:1,id:'dining',name:'Dining area',sub:'part of the big first-floor hall',r:[[0,4.0,4.25,7.25],[-1.2,4.9,0,9.4]],w:{def:AW},ox:1,fl:RED,bd:CHAR,seen:1,lp:[2.0,5.6],fin:fin('red oxide, charcoal border','warm white','cove + skylight'),lt:'Three pendants over the table + cove; skylight by day'},
  {f:1,id:'bed7',name:'Bedroom 7 (new)',r:[[-4.6,9.4,0,11.6],[-2.6,11.6,0,13.4]],w:{def:AW,e:TEAL},ox:1,fl:GREEN,fin:fin('green oxide','warm white, teal wall behind the bed','cove'),lt:'Cove + bedside lamps + desk lamp'},
  {f:1,id:'bath7',name:'Bathroom 7',r:[[-4.6,11.6,-2.6,13.4]],w:{def:'TILE'},fl:BATH,fin:fin('anti-skid tiles','tiles to 2.1 m','moisture-proof board'),lt:'Mirror light + downlight; exhaust fan'},
- {f:1,id:'bed3',name:'Bedroom 3',r:[[0,0,4.25,2.15],[1.9,2.15,4.25,4.0]],w:{def:AW,w:ROSEA},ox:1,fl:OCH,seen:1,fin:fin('yellow oxide','warm white, dusty-rose wall','cove'),lt:'Cove + reading light + desk lamp'},
- {f:1,id:'bath3',name:'Bathroom 3',r:[[0,2.15,1.9,4.0]],w:{def:'TILE'},fl:BATH,fin:fin('anti-skid tiles','tiles to 2.1 m','skylight + exhaust'),lt:'Mirror light + downlight'},
+ {f:1,id:'bed3',name:'Bedroom 3',r:[[0,0,4.25,4.0]],w:{def:AW,w:ROSEA},ox:1,fl:OCH,seen:1,fin:fin('yellow oxide','warm white, dusty-rose wall','cove'),lt:'Cove + reading light + desk lamp'},
+ {f:1,id:'bath3',name:'Bathroom 3',sub:'attached to bedroom 3, in the new wing',r:[[-1.8,0,0,2.0]],w:{def:'TILE'},fl:BATH,fin:fin('anti-skid tiles','tiles to 2.1 m','moisture-proof board'),lt:'Mirror light + downlight; exhaust fan'},
  {f:1,id:'pass',name:'Passage',sub:'to the balcony',r:[[4.25,0,5.25,4.0]],w:{def:AW},ox:1,fl:RED,seen:1,fin:fin('red oxide','warm white','painted slab'),lt:'Two downlights; motion-sensor night light'},
- {f:1,id:'pooja',name:'Pooja room',r:[[5.25,0,9.8,4.0]],w:{def:'#f7e7c4',n:SAFFRON},ox:1,fl:YELO,bd:RED,fin:fin('yellow oxide, red border','cream, saffron wall behind the mandir','cove'),lt:'Warm cove + lit mandir + brass diya stands; soft "puja" scene'},
+ {f:1,id:'pooja',name:'Pooja room',r:[[5.25,0,8.4,4.0]],w:{def:'#f7e7c4',n:SAFFRON},ox:1,fl:YELO,bd:RED,fin:fin('yellow oxide, red border','cream, saffron wall behind the mandir','cove'),lt:'Warm cove + lit mandir + brass diya stands; soft "puja" scene'},
+ {f:1,id:'pstore',name:'Store room',sub:'behind the pooja room',r:[[8.4,0,9.8,4.0]],w:{def:'#ece6d8'},ox:1,fl:'#a89c84',fin:fin('tiles','washable distemper','painted slab'),lt:'One LED batten'},
  {f:1,id:'sit',name:'Sitting area',sub:'big first-floor hall',r:[[5.25,4.0,9.8,9.4]],w:{def:AW,s:TERRA},ox:1,fl:RED,bd:CHAR,seen:1,fin:fin('red oxide, charcoal border','warm white, terracotta TV wall','cove'),lt:'Cove + chandelier + TV-wall strip; windows on both sides for cross-breeze'},
  {f:1,id:'land',name:'Landing',r:[[4.25,4.0,5.25,9.4],[3.4,7.25,4.25,9.4]],w:{def:AW},ox:1,fl:RED,seen:1,lp:[4.75,8.6],fin:fin('red oxide','warm white','painted slab'),lt:'Downlights + stair wall lights'},
  {f:1,id:'st1',name:'Staircase',r:[[0,7.25,3.4,9.4]],w:{def:'#f0dcc6'},nofloor:1,nolabel:1,seen:1},
@@ -66,24 +67,25 @@ const WALLS=[
  {f:0,a:'x',c:9.4,s:.23,e:9.57,t:.15,o:[{k:'door',at:3.825,w:.65,side:1,hinge:'e',open:70,lc:'#7a4f2e'},{k:'door',at:4.9,w:.9,side:1,hinge:'s',open:80,lc:'#7a4f2e'},{k:'win',at:8.7,w:.8,g:'decow',fc:'#6b4528'}]},
  {f:0,a:'d',c:4.25,s:9.4,e:13.4,t:.15},
  // ---- first floor
- {f:1,a:'x',c:.115,s:-4.37,e:9.57,o:[{k:'win',at:-2.3,w:1.4,sill:.8,h:1.1,arch:1,cur:'#3f5a8a',cs:1},{k:'win',at:2.1,w:1.4,sill:.8,h:1.1,arch:1,cur:'#c98a6a',cs:1},{k:'door',at:4.75,w:.9,side:1,hinge:'s',open:75,lc:'#7a4f2e'},{k:'win',at:7.5,w:1.4,sill:.8,h:1.1,arch:1,cur:'#e0a040',cs:1}]},
+ {f:1,a:'x',c:.115,s:-4.37,e:9.57,o:[{k:'win',at:-2.25,w:.7,sill:.8,h:1.1,arch:1,cur:'#3f5a8a',cs:1},{k:'vent',at:-.9,w:.6,sill:1.8,h:.5},{k:'win',at:2.1,w:1.4,sill:.8,h:1.1,arch:1,cur:'#c98a6a',cs:1},{k:'door',at:4.75,w:.9,side:1,hinge:'s',open:75,lc:'#7a4f2e'},{k:'win',at:7.5,w:1.4,sill:.8,h:1.1,arch:1,cur:'#e0a040',cs:1}]},
  {f:1,a:'x',c:15.685,s:.23,e:9.57,o:[{k:'vent',at:1.2,w:.8,sill:1.7,h:.6},{k:'grill',at:3.225,w:1.85,sill:.9,h:1.9,g:'jaali'},{k:'win',at:5.5,w:1.2},{k:'win',at:8.3,w:1.0,sill:1.5,h:.7}]},
  {f:1,a:'x',c:13.285,s:-4.37,e:0,o:[{k:'win',at:-1.4,w:1.2},{k:'vent',at:-3.5,w:.7,sill:1.8,h:.5}]},
- {f:1,a:'d',c:-4.485,s:0,e:13.4,o:[{k:'win',at:1.0,w:1.0},{k:'vent',at:3.0,w:.7,sill:1.8,h:.5},{k:'win',at:5.3,w:1.2},{k:'win',at:8.1,w:1.2},{k:'win',at:10.5,w:1.2},{k:'vent',at:12.5,w:.7,sill:1.8,h:.5}]},
- {f:1,a:'d',c:.115,s:.23,e:15.8,o:[{k:'open',at:5.65,w:2.7,h:2.4},{k:'vent',at:14.6,w:.7,sill:1.8,h:.5}]},
+ {f:1,a:'d',c:-4.485,s:0,e:13.4,o:[{k:'vent',at:1.5,w:.6,sill:1.8,h:.5},{k:'win',at:3.45,w:1.2},{k:'win',at:5.9,w:1.2},{k:'win',at:8.1,w:1.2},{k:'win',at:10.5,w:1.2},{k:'vent',at:12.5,w:.7,sill:1.8,h:.5}]},
+ {f:1,a:'d',c:.115,s:.23,e:15.8,o:[{k:'door',at:1.25,w:.7,side:-1,hinge:'e',open:70,lc:'#e9e4da'},{k:'open',at:6.025,w:1.95,h:2.4},{k:'vent',at:14.6,w:.7,sill:1.8,h:.5}]},
  {f:1,a:'d',c:9.685,s:0,e:15.8,o:[{k:'win',at:1.9,w:1.0},{k:'win',at:5.6,w:1.5},{k:'win',at:8.3,w:1.5},{k:'win',at:11.4,w:1.2},{k:'vent',at:14.6,w:.7,sill:1.7,h:.6}]},
- {f:1,a:'d',c:-1.2,s:4.0,e:9.4,t:.115,o:[{k:'open',at:5.8,w:2.4,h:2.3}]},
- {f:1,a:'x',c:4.0,s:-4.37,e:0,t:.15,o:[{k:'door',at:-.65,w:.8,side:-1,hinge:'e',open:80,lc:'#7a4f2e'}]},
+ {f:1,a:'d',c:-1.2,s:4.9,e:9.4,t:.115,o:[{k:'open',at:6.15,w:2.3,h:2.3}]},
+ {f:1,a:'x',c:4.9,s:-4.37,e:0,t:.15,o:[{k:'door',at:-.65,w:.8,side:-1,hinge:'e',open:80,lc:'#7a4f2e'}]},
  {f:1,a:'x',c:9.4,s:-4.37,e:0,t:.15,o:[{k:'door',at:-.65,w:.8,side:1,hinge:'e',open:60,lc:'#7a4f2e'}]},
- {f:1,a:'d',c:-2.6,s:2.0,e:4.0,t:.115,o:[{k:'door',at:2.6,w:.7,side:-1,hinge:'s',open:70,lc:'#e9e4da'}]},
- {f:1,a:'x',c:2.0,s:-4.37,e:-2.6,t:.115},
+ {f:1,a:'d',c:-2.7,s:.23,e:2.0,t:.115},
+ {f:1,a:'x',c:2.0,s:-4.37,e:-2.7,t:.115,o:[{k:'door',at:-3.1,w:.65,side:-1,hinge:'s',open:70,lc:'#e9e4da'}]},
+ {f:1,a:'d',c:-1.8,s:.23,e:2.0,t:.115},
+ {f:1,a:'x',c:2.0,s:-1.8,e:0,t:.115},
  {f:1,a:'d',c:-2.6,s:11.6,e:13.4,t:.115,o:[{k:'door',at:12.2,w:.7,side:-1,hinge:'e',open:70,lc:'#e9e4da'}]},
  {f:1,a:'x',c:11.6,s:-4.37,e:-2.6,t:.115},
  {f:1,a:'x',c:4.0,s:.23,e:4.25,t:.15},
  {f:1,a:'d',c:4.25,s:.23,e:4.0,t:.115,o:[{k:'door',at:3.35,w:.75,side:-1,hinge:'e',open:80,lc:'#7a4f2e'}]},
- {f:1,a:'d',c:1.9,s:2.15,e:4.0,t:.115,o:[{k:'door',at:2.75,w:.65,side:-1,hinge:'s',open:70,lc:'#e9e4da'}]},
- {f:1,a:'x',c:2.15,s:.23,e:1.9,t:.115},
  {f:1,a:'d',c:5.25,s:.23,e:4.0,t:.115,o:[{k:'door',at:3.35,w:.75,side:1,hinge:'e',open:80,lc:'#7a4f2e'}]},
+ {f:1,a:'d',c:8.4,s:.23,e:4.0,t:.115,o:[{k:'door',at:1.0,w:.75,side:1,hinge:'s',open:70,lc:'#7a4f2e'}]},
  {f:1,a:'x',c:4.0,s:5.25,e:9.57,t:.15},
  {f:1,a:'x',c:7.25,s:.23,e:3.4,t:.15},
  {f:1,a:'x',c:9.4,s:.23,e:9.57,t:.15,o:[{k:'door',at:3.825,w:.65,side:1,hinge:'e',open:75,lc:'#7a4f2e'},{k:'door',at:4.75,w:.75,side:1,hinge:'s',open:75,lc:'#7a4f2e'}]},
@@ -167,36 +169,42 @@ export function buildReno(d){
 
  /* ===== first floor ===== */
  // bedroom 6
- put(bedR(1.5,2.0,TM(T.block),'#56688f'),1,-1.04,1.6,-90,'bed6','Queen bed with side lamps');put(wardrobe(1.6),1,-3.48,1.64,180,'bed6','Built-in wardrobe');
- put(desk(1.0),1,-2.5,.51,180,'bed6','Study desk under the front window');onWall(splitAC(),1,'bed6','n',-1.6,2.4,'Split AC',.22);cove(1,'bed6',[-2.6,0,0,4.0]);
- put(wcWall(),1,-4.07,3.5,90,'bath6','Wall-hung WC');put(vanity(.8),1,-3.8,2.31,180,'bath6','Vanity with lit mirror');put(shower(.7,.7),1,-3.05,3.55,0,'bath6','Glass shower corner');downlight(1,-3.5,3.0,yc1,'bath6');anchor(1,'bath6',-3.5,yc1-.3,3.0,{i:5,col:NEUTRAL});
+ put(bedR(1.5,2.0,TM(T.block),'#56688f'),1,-3.37,3.45,90,'bed6','Queen bed with side lamps');put(wardrobe(1.6),1,-.95,2.36,180,'bed6','Built-in wardrobe');
+ put(desk(.7),1,-2.25,.51,180,'bed6','Study desk in the window nook');cove(1,'bed6',[-4.6,2.0,0,4.9]);
+ put(wcWall(),1,-4.07,1.45,90,'bath6','WC');put(vanity(.5),1,-4.13,.6,90,'bath6','Wash basin with mirror');put(shower(.7,.7),1,-3.11,.58,180,'bath6','Shower corner');downlight(1,-3.55,1.1,yc1,'bath6');anchor(1,'bath6',-3.55,yc1-.3,1.1,{i:5,col:NEUTRAL});
+ items('bath6','Vent window on the side wall');
  // kitchen
- put(baseRun(4.32),1,-4.07,6.56,90,'kit','Modular counter with sage shutters and black granite top');put(baseRun(1.45),1,-3.05,9.025,0);
- put(K.sink(),1,-4.05,5.3,90,null,null,{y:.88});put(hob(),1,-4.05,6.7,90,'kit','Hob with chimney (ducted outside)',{y:.88});put(chimney(),1,-4.1,6.7,90,null,null,{y:1.6,hi:1});
+ put(baseRun(3.72),1,-4.07,6.86,90,'kit','Modular counter with sage shutters and black granite top');put(baseRun(1.45),1,-3.05,9.025,0);
+ put(K.sink(),1,-4.05,5.9,90,null,null,{y:.88});put(hob(),1,-4.05,7.2,90,'kit','Hob with chimney (ducted outside)',{y:.88});put(chimney(),1,-4.1,7.2,90,null,null,{y:1.6,hi:1});
  put(fridgeD(),1,-1.75,8.97,0,'kit','Double-door fridge');put(wallCab(1.45),1,-3.05,9.15,0,'kit','Wall cabinets with under-cabinet lights',{y:1.5,hi:1});
- put(breakfast(1.4),1,-1.2,6.3,90,'kit','Breakfast counter opening onto the dining area');put(matka(),1,-1.6,4.35,0,'kit','Matka water pot on a teak stand');
- put(brassRail(1.6),1,-3.3,4.1,180,'kit','Brass utensil rail',{y:1.7});
- {const g=Gp();B(g,.5,.3,.38,0,0,0,'#2b2b2b');put(g,1,-4.07,7.3,90,'kit','Microwave on the counter',{y:.88});}
- [[-3.0,5.2],[-3.0,7.8],[-2.0,6.5]].forEach(([x,dd])=>downlight(1,x,dd,yc1,'kit'));pendant(1,-1.2,5.85,yc1,.85,'kit');pendant(1,-1.2,6.75,yc1,.85,'kit');anchor(1,'kit',-2.8,yc1-.3,6.6,{i:11,col:NEUTRAL});
+ put(breakfast(1.4),1,-1.2,6.3,90,'kit','Breakfast counter opening onto the dining area');put(matka(),1,-2.4,5.25,0,'kit','Matka water pot on a teak stand');
+ put(brassRail(1.6),1,-3.3,5.0,180,'kit','Brass utensil rail',{y:1.7});
+ {const g=Gp();B(g,.5,.3,.38,0,0,0,'#2b2b2b');put(g,1,-4.07,8.1,90,'kit','Microwave on the counter',{y:.88});}
+ [[-3.0,5.7],[-3.0,7.9],[-2.0,6.8]].forEach(([x,dd])=>downlight(1,x,dd,yc1,'kit'));pendant(1,-1.2,5.85,yc1,.85,'kit');pendant(1,-1.2,6.75,yc1,.85,'kit');anchor(1,'kit',-2.8,yc1-.3,7.1,{i:11,col:NEUTRAL});
  items('kit','Cross-ventilation: kitchen windows face the sitting-area windows across the hall');
  // dining area
- put(diningSet(1.8,.95),1,2.0,5.65,0,'dining','Six-seat teak dining table');put(display(1.8,2.0),1,1.5,6.965,0,'dining','Crockery cabinet');
- [1.4,2.0,2.6].forEach(x=>pendant(1,x,5.65,yc1-.24,.75,'dining'));cove(1,'dining',[0,4.0,4.25,7.25],{inset:.2});
+ put(diningSet(2.9,1.0,5),1,2.0,5.5,0,'dining','Ten-seat dining table');put(display(1.8,2.0),1,1.5,6.965,0,'dining','Crockery cabinet');
+ [1.15,2.0,2.85].forEach(x=>pendant(1,x,5.5,yc1-.24,.75,'dining'));cove(1,'dining',[0,4.0,4.25,7.25],{inset:.2});
  {const sk=new THREE.Mesh(BG(1.0,.02,.8),lamp('#eaf4ff',.6));sk.position.copy(hp(2.0,yc1-.01,5.65));G(1).add(sk);K.hbox(1.45,2.55,L[2],L[2]+.35,5.2,6.1,CLEAR,G(2));items('dining','Skylight above the table with an openable vent');}
  // bedroom 7
  put(bedR(1.5,2.0,TM(T.ikat),'#6f9a96'),1,-1.04,11.35,-90,'bed7','Queen bed with side lamps');put(wardrobe(1.6),1,-3.48,11.24,180,'bed7','Built-in wardrobe');
  put(desk(1.0),1,-4.09,10.2,90,'bed7','Study desk by the window');onWall(splitAC(),1,'bed7','n',-1.4,2.4,'Split AC',.22);cove(1,'bed7',[-2.6,9.4,0,13.4]);
  put(wcWall(),1,-4.07,12.9,90,'bath7','Wall-hung WC');put(vanity(.8),1,-3.8,11.9,180,'bath7','Vanity with lit mirror');put(shower(.7,.7),1,-3.05,12.95,0,'bath7','Glass shower corner');downlight(1,-3.5,12.5,yc1,'bath7');anchor(1,'bath7',-3.5,yc1-.3,12.5,{i:5,col:NEUTRAL});
  // bedroom 3 + bath
- put(bedR(1.5,2.0,TM(T.redfl),'#d9a199','#5b3a26',0),1,1.25,1.22,90,'bed3','Queen bed');put(wardrobe(1.3),1,2.65,3.625,0,'bed3','Built-in wardrobe');
- put(desk(1.0),1,3.91,1.4,-90,'bed3','Study desk');onWall(splitAC(),1,'bed3','e',1.4,2.4,'Split AC',.22);cove(1,'bed3',[1.9,0,4.25,4.0]);
- put(wcWall(),1,.53,3.6,90,'bath3','Wall-hung WC');put(vanity(.8),1,1.3,3.675,0,'bath3','Vanity with lit mirror');put(shower(.75,.7),1,.62,2.6,0,'bath3','Shower with glass screen');downlight(1,1.0,3.0,yc1,'bath3');anchor(1,'bath3',1.0,yc1-.3,3.0,{i:5,col:NEUTRAL});
- items('bath3','Roof skylight and exhaust (no outside wall)');
+ put(bedR(1.5,2.0,TM(T.redfl),'#d9a199'),1,2.2,2.9,0,'bed3','Queen bed with side lamps');put(wardrobe(1.3),1,.36,2.85,90,'bed3','Built-in wardrobe');
+ put(desk(1.0),1,3.91,1.2,-90,'bed3','Study desk');onWall(splitAC(),1,'bed3','e',1.4,2.4,'Split AC',.22);cove(1,'bed3',[0,0,4.25,4.0]);
+ items('bed3','Door to its own bathroom in the new wing, next to the bed');
+ put(wcWall(),1,-1.44,1.5,90,'bath3','WC');put(vanity(.5),1,-.4,.47,180,'bath3','Wash basin with mirror');put(shower(.7,.7),1,-1.39,.58,90,'bath3','Shower corner');downlight(1,-.9,1.1,yc1,'bath3');anchor(1,'bath3',-.9,yc1-.3,1.1,{i:5,col:NEUTRAL});
+ items('bath3','In the new wing, entered straight from bedroom 3; vent window on the front wall');
  // passage, pooja
  put(plant(1.0),1,4.75,.4,0,'pass','Plant by the balcony door');[1.2,2.8].forEach(dd=>downlight(1,4.75,dd,yc1,'pass'));anchor(1,'pass',4.75,yc1-.3,2.0,{i:4});
- put(mandir(true),1,7.5,3.675,0,'pooja','Teak mandir with jaali doors and a lit shrine');put(floorMat(2.0,1.4,'#9a2b33'),1,7.5,2.2,0,'pooja','Floor mat');put(stool(TEAK),1,7.5,2.85,0,'pooja','Low chowki with puja thali');put(drum('#c99a3a',.16,.02),1,7.5,2.85,0,null,null,{y:.2});
- put(lampStand(),1,6.4,3.4,0,'pooja','Brass diya stands');put(lampStand(),1,8.6,3.4,0);put(cushionSet(),1,7.5,1.3,0,'pooja','Floor cushions');
- onWall(pic(.4,.5,'#e0752e'),1,'pooja','n',6.1,1.5,'Framed pictures');onWall(pic(.4,.5,'#3f6fb3'),1,'pooja','n',8.9,1.5);cove(1,'pooja',[5.25,0,9.8,4.0],{c:'#ffc477'});
+ put(mandir(false),1,6.83,3.675,0,'pooja','Simple wooden mandir with a lit shrine');put(floorMat(2.0,1.4,'#9a2b33'),1,6.83,2.2,0,'pooja','Floor mat');put(stool(TEAK),1,6.83,2.85,0,'pooja','Low chowki with puja thali');put(drum('#c99a3a',.16,.02),1,6.83,2.85,0,null,null,{y:.2});
+ put(lampStand(),1,5.85,3.4,0,'pooja','Brass diya stands');put(lampStand(),1,7.8,3.4,0);put(cushionSet(),1,6.6,1.2,0,'pooja','Floor cushions');
+ onWall(pic(.4,.5,'#e0752e'),1,'pooja','n',5.75,1.5,'Framed pictures');onWall(pic(.4,.5,'#3f6fb3'),1,'pooja','n',7.9,1.5);cove(1,'pooja',[5.25,0,8.4,4.0],{c:'#ffc477'});
+ items('pooja','Half-brick partition on the right with a door to the store room');
+ put(rack(1.0),1,9.0,3.72,0,'pstore','Steel racks for puja items, grain tins and household stores');put(rack(1.0),1,9.37,2.95,90);
+ {const g=Gp();B(g,.9,.5,.5,0,0,0,M('#4a6a8a',{metalness:.5,roughness:.4}),.02);B(g,.92,.04,.52,0,.5,0,M('#3d5a76',{metalness:.5,roughness:.35}),.01);put(g,1,9.3,1.9,90,'pstore','Steel trunk for bedding');}
+ downlight(1,9.0,2.3,yc1,'pstore');anchor(1,'pstore',9.0,yc1-.3,2.3,{i:3,col:NEUTRAL});items('pstore','Window on the east wall keeps it aired and dry');
  // sitting area (big hall)
  put(rug(3.0,2.4),1,7.4,5.9,0);put(tvUnit(1.8),1,7.4,4.325,180,'sit','TV unit on a terracotta wall');
  put(sofaM(2.4,'#c7b49a'),1,7.3,6.75,0,'sit','L-shaped sofa');put(sofaM(1.7,'#c7b49a'),1,9.12,5.6,-90);put(armM('#a8402e'),1,5.85,5.6,90,'sit','Armchair');
@@ -258,15 +266,15 @@ export function buildReno(d){
   {n:'Staircase',room:'st0',f:0,x:.85,d:8.33,y:L[0]+1.55,yaw:90,via:[P(0,1.1,13.9),P(0,1.2,13.285),P(0,1.3,12.75),P(0,2.8,12.5),P(0,3.4,10.1),P(0,3.825,9.4),P(0,3.825,8.6),P(0,3.55,7.8),S(1.4,7.8,L[0]+1.55)]},
   {n:'First-floor landing',room:'land',f:1,x:4.4,d:8.4,yaw:120,via:[S(1.4,8.85,L[0]+1.55),S(3.4,8.85,L[1])]},
   {n:'Sitting area',room:'sit',f:1,x:5.6,d:7.6,yaw:120,via:[P(1,4.75,7.6),P(1,5.6,7.4)]},
-  {n:'Dining area',room:'dining',f:1,x:3.2,d:4.6,yaw:-60,via:[P(1,5.0,6.2),P(1,4.4,5.0)]},
-  {n:'Kitchen',room:'kit',f:1,x:-1.8,d:8.2,yaw:-135,via:[P(1,1.0,4.6),P(1,-.6,5.05),P(1,-1.2,5.05),P(1,-1.9,5.4),P(1,-1.85,7.4)]},
-  {n:'Bedroom 7',room:'bed7',f:1,x:-2.4,d:10.2,yaw:70,via:[P(1,-1.85,7.4),P(1,-1.9,5.4),P(1,-1.2,5.05),P(1,-.6,5.05),P(1,-.6,7.5),P(1,-.65,9.0),P(1,-.65,9.4),P(1,-.9,9.9)]},
+  {n:'Dining area',room:'dining',f:1,x:3.85,d:4.4,yaw:-70,via:[P(1,5.0,6.2),P(1,4.4,4.6)]},
+  {n:'Kitchen',room:'kit',f:1,x:-1.8,d:8.2,yaw:-135,via:[P(1,.4,4.35),P(1,.4,5.35),P(1,-.5,5.35),P(1,-1.2,5.35),P(1,-1.9,5.7),P(1,-1.85,7.4)]},
+  {n:'Bedroom 7',room:'bed7',f:1,x:-2.4,d:10.2,yaw:70,via:[P(1,-1.85,7.4),P(1,-1.9,5.7),P(1,-1.2,5.35),P(1,-.6,5.35),P(1,-.6,7.5),P(1,-.65,9.0),P(1,-.65,9.4),P(1,-.9,9.9)]},
   {n:'Bathroom 7',room:'bath7',f:1,x:-3.4,d:12.5,yaw:-90,via:[P(1,-2.0,11.8),P(1,-2.0,12.2),P(1,-2.6,12.2),P(1,-3.1,12.3)]},
-  {n:'Bedroom 6',room:'bed6',f:1,x:-3.5,d:.8,yaw:75,via:[P(1,-3.1,12.3),P(1,-2.6,12.2),P(1,-2.0,12.2),P(1,-.65,10.2),P(1,-.65,9.4),P(1,-.6,7.5),P(1,-.65,4.6),P(1,-.65,4.0),P(1,-.9,3.4),P(1,-2.25,2.75),P(1,-2.3,1.05)]},
-  {n:'Bathroom 6',room:'bath6',f:1,x:-3.4,d:3.0,yaw:-90,via:[P(1,-2.25,2.6),P(1,-2.6,2.6),P(1,-3.1,2.8)]},
-  {n:'Bedroom 3',room:'bed3',f:1,x:2.9,d:2.4,yaw:-130,via:[P(1,-3.1,2.8),P(1,-2.6,2.6),P(1,-1.4,3.0),P(1,-.65,4.0),P(1,-.4,4.8),P(1,2.0,4.6),P(1,4.75,4.6),P(1,4.75,3.35),P(1,4.25,3.35),P(1,3.4,2.9)]},
-  {n:'Bathroom 3',room:'bath3',f:1,x:1.0,d:3.1,yaw:-90,via:[P(1,2.4,2.75),P(1,1.9,2.75),P(1,1.4,2.9)]},
-  {n:'Pooja room',room:'pooja',f:1,x:7.5,d:1.4,yaw:0,via:[P(1,1.4,2.9),P(1,1.9,2.75),P(1,3.4,2.9),P(1,4.25,3.35),P(1,4.75,3.35),P(1,5.25,3.35),P(1,6.2,3.0)]},
+  {n:'Bedroom 6',room:'bed6',f:1,x:-1.2,d:4.4,yaw:-115,via:[P(1,-3.1,12.3),P(1,-2.6,12.2),P(1,-2.0,12.2),P(1,-.65,10.2),P(1,-.65,9.4),P(1,-.6,7.5),P(1,-.6,5.5),P(1,-.65,4.9),P(1,-.8,4.3)]},
+  {n:'Bathroom 6',room:'bath6',f:1,x:-3.3,d:1.3,yaw:-120,via:[P(1,-1.5,2.4),P(1,-2.6,2.4),P(1,-3.1,2.4),P(1,-3.1,2.0),P(1,-3.15,1.6)]},
+  {n:'Bedroom 3',room:'bed3',f:1,x:3.3,d:.9,yaw:-55,via:[P(1,-3.15,1.6),P(1,-3.1,2.0),P(1,-3.1,2.4),P(1,-1.5,2.5),P(1,-.8,4.3),P(1,-.65,4.9),P(1,-.6,5.4),P(1,.4,5.35),P(1,.4,4.35),P(1,2.0,4.35),P(1,4.75,4.4),P(1,4.75,3.35),P(1,4.25,3.35),P(1,3.5,2.9)]},
+  {n:'Bathroom 3',room:'bath3',f:1,x:-.85,d:1.3,yaw:-175,via:[P(1,1.6,1.25),P(1,.6,1.25),P(1,.1,1.25),P(1,-.4,1.2)]},
+  {n:'Pooja room',room:'pooja',f:1,x:6.83,d:1.3,yaw:0,via:[P(1,.6,1.25),P(1,1.6,1.3),P(1,3.4,1.3),P(1,3.4,2.9),P(1,4.25,3.35),P(1,4.75,3.35),P(1,5.25,3.35),P(1,6.0,3.0)]},
   {n:'Front balcony',room:'balc',f:1,x:4.75,d:-.7,yaw:180,via:[P(1,6.2,3.0),P(1,5.25,3.35),P(1,4.75,3.0),P(1,4.75,.1)]},
   {n:'Bedroom 4',room:'bed4',f:1,x:2.6,d:10.4,yaw:-20,via:[P(1,4.75,.1),P(1,4.75,8.9),P(1,3.825,8.9),P(1,3.825,9.4),P(1,3.3,10.2)]},
   {n:'Bathroom 4',room:'bath4',f:1,x:1.2,d:13.95,yaw:10,via:[P(1,1.6,12.6),P(1,1.2,13.285),P(1,1.1,13.9)]},
