@@ -4,6 +4,8 @@ import { createPortal } from 'react-dom';
 import * as W from './world.js';
 import Viewer, { startFlight, flightT, drawMini, MOBILE } from './Viewer.jsx';
 import { S, set, useStore, emit } from './store.js';
+import Blueprint from './Blueprint.jsx';
+import Gallery from './Gallery.jsx';
 
 const D = d => W.DS[d];
 const fmt = t => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
@@ -22,6 +24,8 @@ function Toolbar() {
     <Seg label="View" value={s.view} onPick={pickView} items={[['out', 'Outside'], ['f0', 'Ground'], ['f1', 'First'], ['f2', 'Terrace']]} />
     <Seg label="Light" value={s.mode} onPick={k => set({ mode: k })} items={[['day', 'Day'], ['night', 'Night']]} />
     <button className="primary" onClick={() => { const d = D(s.design), c = s.sel ? d.flight.chapters.findIndex(c => d.TRAIL[c.i].room === s.sel) : -1; startFlight(c >= 0 ? c : 0, c >= 0); }}>▶ Drone flight</button>
+    <button className="ghost" onClick={() => { set({ design: 'new', bp: true }); }}>Blueprint</button>
+    <button className="ghost" onClick={() => set({ gal: true })}>Gallery</button>
     <div className="opts">
       <label><input type="checkbox" checked={s.top} onChange={e => { set({ top: e.target.checked }); const v = s.view === 'out' && e.target.checked ? 'f0' : s.view; set({ view: v }); emit('preset', { view: v }); }} />Top-down</label>
       <label><input type="checkbox" checked={s.labels} onChange={e => set({ labels: e.target.checked })} />Labels</label>
@@ -108,7 +112,7 @@ function Aside() {
 }
 
 export default function App() {
-  const ready = useStore(x => x.ready), flying = useStore(x => x.flying), sel = useStore(x => x.sel);
+  const ready = useStore(x => x.ready), flying = useStore(x => x.flying), sel = useStore(x => x.sel), bp = useStore(x => x.bp), gal = useStore(x => x.gal);
   useEffect(() => { document.body.classList.toggle('walking', flying); }, [flying]);
   return <>
     {flying ? <FlightBar /> : <Toolbar />}
@@ -123,5 +127,7 @@ export default function App() {
       </section>
       {ready ? <Aside /> : <aside />}
     </div>
+    {ready && bp && <Blueprint />}
+    {gal && <Gallery />}
   </>;
 }

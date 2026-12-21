@@ -14,6 +14,9 @@ js = r.stdout
 (APP/'dist/app.js').write_text(js)
 html = (APP/'index.html').read_text()
 (APP/'dist/index.html').write_text(html)
-inline = html.replace('<script src="app.js"></script>', '<script>\n' + js.replace('</script', '<\\/script') + '\n</script>')
+if (APP/'gallery').is_dir():  # pictures for the Gallery: copied beside the hosted page; the single-file page loads them from the website
+    shutil.copytree(APP/'gallery', APP/'dist/gallery', dirs_exist_ok=True)
+inline = html.replace('<script src="app.js"></script>', '<script>window.GALLERY_BASE="https://tripathi789308.github.io/our-home-3d/"</script>\n<script src="app.js"></script>')
+inline = inline.replace('<script src="app.js"></script>', '<script>\n' + js.replace('</script', '<\\/script') + '\n</script>')
 (APP/'dist-standalone/index.html').write_text(inline)
 print('app.js', round(len(js)/1024), 'KB; standalone', round(len(inline)/1024), 'KB')

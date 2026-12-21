@@ -44,6 +44,46 @@ header p{margin:0;color:var(--mute);max-width:64ch;font-size:15px}
 .seg{display:flex;flex-wrap:wrap;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
 .seg button{border:0;background:transparent;padding:7px 12px;min-height:40px;border-radius:9px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--brick);color:#fff}
+.ghost{border:1px solid var(--line);background:var(--card);padding:8px 14px;min-height:44px;border-radius:12px;font-weight:700;font-size:15px}
+.ghost:hover{border-color:#2b211b}
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:60;background:var(--bg,#f6f1e9);display:flex;flex-direction:column}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(12px,2vw,22px);border-bottom:1px solid var(--line)}
+.m-head h2{font-size:clamp(20px,2.6vw,28px)}.m-head h2 span{font-size:15px;font-weight:500;opacity:.7;margin-left:8px}
+.m-x{border:0;background:transparent;font-size:32px;line-height:1;width:48px;height:48px;border-radius:12px}
+.m-x:hover{background:var(--line)}
+.m-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px clamp(12px,2vw,22px);border-bottom:1px solid var(--line)}
+.m-bar label{display:flex;gap:6px;align-items:center;font-weight:600;font-size:15px;min-height:40px}
+.m-bar label input{width:18px;height:18px}
+.bp-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.bp-canvas{overflow:auto;background:#0b2f5a;min-height:0}
+.bp-canvas>div{margin:0 auto;max-width:none}
+.bp-svg{display:block;width:100%;height:auto}
+.bp-side{overflow:auto;padding:14px 18px 40px;border-left:1px solid var(--line);font-size:15px;line-height:1.5}
+.bp-side h3{font-size:17px;margin:16px 0 6px}.bp-side h3:first-child{margin-top:0}
+.bp-side p{margin:6px 0}.bp-side .small{font-size:13.5px;opacity:.85}
+.bp-side .note{font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:14px}
+.key{list-style:none;padding:12px;margin:0;background:#0b2f5a;color:#e6f0ff;border-radius:12px;display:grid;gap:7px;font-size:14px}
+.key li{display:flex;align-items:center;gap:10px}.key i{display:inline-block;width:34px;flex:none}
+.key .ksym{display:inline-block;width:12px;height:12px;border:2px solid #fff;flex:none}.key .tag{background:#ff6fae;color:#fff;font-weight:700;font-size:11px;padding:1px 5px;border-radius:3px}
+.bpt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.bpt td,.bpt th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.bpt th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}.bpt:not(.circ) td:last-child{text-align:right;font-weight:700}
+.circ td:first-child{font-weight:700;white-space:nowrap}.circ td:nth-child(n+3){white-space:nowrap}.circ td{font-size:13.5px}
+@media(max-width:900px){.bp-body{grid-template-columns:1fr;overflow:auto;display:block}.bp-canvas{max-height:none;overflow:auto}.bp-side{border-left:0}.m-bar .seg button{padding:6px 8px;font-size:14px}}
+.gal-body{flex:1;overflow:auto;padding:8px clamp(12px,2vw,22px) 40px}
+.gal-body h3{font-size:18px;margin:16px 0 8px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gal-item{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.gal-item img{width:100%;aspect-ratio:14/9;object-fit:cover;display:block;background:#ddd}
+.gal-item span{padding:8px 10px;font-size:14.5px;font-weight:600;line-height:1.3}
+.gal-item:hover{border-color:#2b211b}
+@media(max-width:600px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gal-item span{font-size:13px;padding:6px 8px}}
+.lightbox{position:fixed;inset:0;z-index:70;background:rgba(12,10,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 16px}
+.lightbox img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain;border-radius:6px}
+.lightbox p{color:#f4ede4;margin:10px 0 0;font-size:16px;text-align:center}.lightbox p b{opacity:.7;margin-right:8px}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:72px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:40px}
+.lb-prev{left:10px}.lb-next{right:10px}.lb-prev:hover,.lb-next:hover{background:rgba(255,255,255,.25)}
+.lb-x{position:absolute;top:6px;right:8px;color:#fff}
+@media print{body>*:not(#root){display:none!important}#root>*:not(.modal){display:none!important}.modal{position:static;display:block}.m-bar,.m-x,.bp-side .note{display:none}.bp-body{display:block}.bp-canvas{overflow:visible}.bp-canvas>div{width:100%!important}.bp-side{border:0;page-break-before:always}}
 .primary{border:0;background:#2b211b;color:#fff8ef;padding:8px 16px;min-height:44px;border-radius:12px;font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center}
 :root[data-theme=dark] .primary{background:#f1e7da;color:#2b211b}
 .opts{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:15px}
@@ -154,7 +194,7 @@ body.walking #mini{bottom:72px}
       <li><b>Courtyard side, first floor:</b> a 15 ft wing on pillars holds the new kitchen and Bedrooms 6 and 7. On the ground there are only pillars, so the courtyard stays open and shaded underneath.</li>
       <li><b>Back:</b> an 8 ft extension, on both floors, gives every back bedroom its own bathroom. Upstairs, Bedrooms 4 and 5 get bathrooms and small back balconies. No separate dressing rooms: wardrobes are built into the bedrooms, and Bathrooms 1 and 5 use that space to be larger.</li>
       <li><b>All bathrooms in the new construction:</b> none stays inside the old house.</li>
-      <li><b>Front of the first floor:</b> Bedroom 3 moves forward over the old balcony and becomes the centre piece of the front: one large arched window in a carved stone frame, brick panels, medallions, lanterns and warm lights. Balconies on both sides: the right one off the passage, the new left one off Bedroom 3. Behind the left balcony, Bathrooms 3 and 6 sit side by side at the front of the new wing, sharing one plumbing wall, and Bedroom 6 is behind them. Brick pillars carry the centre piece, which makes a shaded porch in front of the guest room.</li>
+      <li><b>Front of the first floor:</b> Bedroom 3 stays where it is, so no new pillars are needed at the front. Its front wall becomes the centre piece of the house: one large arched window in a carved stone frame, brick pilasters and panels, two medallions, lanterns and a warm light strip, with a brick parapet above it on the terrace. The balcony runs the full width and is lit with fairy lights under the eaves, a warm LED strip along the foot of the railing, globe lamps on the two posts, downlights in the roof edge and wall lanterns. Behind its left end, Bathrooms 3 and 6 sit side by side at the front of the new wing, sharing one plumbing wall, and Bedroom 6 is behind them.</li>
       <li><b>Pooja room:</b> a half-brick partition across the front makes a store room, entered from the passage. The pooja keeps the east window.</li>
       <li><b>Ground-floor bedrooms:</b> Bedroom 1 now has a larger attached bathroom and a built-in wardrobe. Bedroom 2 has an attached bathroom through a door behind the bed. Both bathrooms sit directly under the upstairs ones, so the pipes and drains run straight down. Between them is an open back wash area for vessels and clothes.</li>
       <li><b>Washrooms removed:</b> the ground-floor one becomes part of the crop store; the first-floor one becomes a jhoola and diwan corner of the sitting area.</li>

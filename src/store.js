@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 const listeners = new Set();
 export const S = {
   ready: false, design: 'new', view: 'out', mode: 'day', top: false, labels: true, furn: true, trail: true, sel: null,
-  flying: false, playing: false, speed: 1, t: 0, chapter: 0, fade: 0,
+  flying: false, playing: false, speed: 1, t: 0, chapter: 0, fade: 0, bp: false, gal: false,
 };
 export function set(patch) {
   let changed = false;

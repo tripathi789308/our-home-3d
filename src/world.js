@@ -39,7 +39,7 @@ export function build() {
   for (let i = 0; i < 7; i++) { const l = new THREE.PointLight('#ffcf8f', 0, 8, 2); root.add(l); POOL.push(l); }
   buildSite();
   for (const [id, fn] of [['now', buildNow], ['new', buildReno]]) {
-    const d = { id, FL: [0, 1, 2].map(() => { const g = new THREE.Group(); root.add(g); return g; }), FURN: [[], [], []], HI: [[], [], []], ANCH: [], ROOMS: [], RM: {} };
+    const d = { id, FL: [0, 1, 2].map(() => { const g = new THREE.Group(); root.add(g); return g; }), FURN: [[], [], []], HI: [[], [], []], ANCH: [], ROOMS: [], RM: {}, BP: [] };
     target(d); fn(d);
     for (const r of d.ROOMS) {
       if (r.id === 'terr') { r.area = id === 'new' ? 200 : 135; r.size = id === 'new' ? '≈ 49′ × 52′ (L-shaped)' : '≈ 33′ × 46′'; r.sizeM = id === 'new' ? '≈ 200 m²' : '10.3 × 14 m'; }
